@@ -1,6 +1,6 @@
 {
   "name": "pi-engineering-workflow",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.5.1",
   "description": "Skills-first engineering workflows for Pi",
   "keywords": [
     "pi-package"
@@ -8,13 +8,10 @@
   "pi": {
     "skills": [
       "./skills"
-    ],
-    "extensions": [
-      "./extensions"
     ]
   },
   "scripts": {
-    "test": "node --test tests/structure.test.mjs tests/*.test.ts"
+    "test": "node --test tests/structure.test.mjs"
   },
   "engines": {
     "node": ">=22.18.0"

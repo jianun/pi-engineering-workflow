@@ -1,11 +1,11 @@
 # Roadmap
 
-- alpha.1–3.1: Skills, upstream methods and domain references.
-- alpha.4: Advisory workflow engine.
-- alpha.5: Core integration and workflow automation.
-- alpha.6: General subagent runtime (reuse existing capabilities first).
-- alpha.7: Independent reviewer.
-- beta.1: Adaptive workflow.
-- beta.2: Knowledge and issue tracker.
-- rc.1: System verification.
+- alpha.1–3.1: Skills, pinned methods and domain references.
+- alpha.4–5: Experimental runtime (superseded).
+- alpha.5.1: Skills-first architecture simplification.
+- alpha.6: Independent reviewer MVP using Pi SDK.
+- alpha.7: Parallel review and Design It Twice.
+- beta.1: Adaptive engineering methods.
+- beta.2: Knowledge integration.
+- rc.1: Standalone and combined acceptance.
 - v0.1.0: Stable release.

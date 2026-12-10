@@ -23,3 +23,7 @@ Added advisory workflow state engine, conservative intent routing, decision fron
 ## 0.1.0-alpha.5
 
 Added read-only Core evidence adapter, agent stage tool, decision registration and session checkpoints. Candidate; live acceptance pending.
+
+## 0.1.0-alpha.5.1
+
+Removed experimental runtime, fixed stages, duplicate evidence gate, custom checkpoints and mandatory tools. Retained conversational decision frontiers and all six skills. Aligned verification guidance with Core background notifications. Added standalone package checks. Live acceptance pending.

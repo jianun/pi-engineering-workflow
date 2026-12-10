@@ -35,3 +35,11 @@ test('method references and pinned supporting artifacts exist', () => {
  for (const name of ['requirements','design','tdd','debug','review','evidence']) assert.ok(read('references/methods/'+name+'.md').startsWith('# '));
  for (const name of readdirSync(new URL('skills/',root))) assert.match(read('skills/'+name+'/SKILL.md'), /references\/methods\//);
 });
+
+ test('skills-only package has no runtime dependency',()=>{
+ const p=JSON.parse(read('package.json'));
+ assert.equal(p.pi.extensions,undefined);
+ assert.equal(p.dependencies,undefined);
+ assert.equal(p.scripts.test,'node --test tests/structure.test.mjs');
+ assert.match(read('references/methods/evidence.md'),/do not poll/);
+ });

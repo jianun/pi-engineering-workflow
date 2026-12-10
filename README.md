@@ -1,9 +1,5 @@
 # Pi Engineering Workflow
 
-Phase 1 skills baseline, version 0.1.0-alpha.5. A skills-first package for Pi Coding Agent that reuses Engineering Core for approved build and test tasks.
+Version 0.1.0-alpha.5.1. Independently installable, skills-first engineering methods for Pi. Engineering Core is optional for reasoning and required for managed execution; Guard is optional. No runtime extension, stage controller or evidence store is installed.
 
-See [installation](docs/INSTALLATION.md), [design](DESIGN.md), and [roadmap](ROADMAP.md). This is a development candidate, not a validated release.
-
-See [Workflow Engine](docs/WORKFLOW-ENGINE.md) for candidate runtime controls.
-
-Core integration targets Engineering Core 1.5.0; see [integration guide](docs/CORE-INTEGRATION.md).
+See [installation](docs/INSTALLATION.md), [user guide](docs/USER-GUIDE.md), [design](DESIGN.md), [capability audit](docs/CAPABILITY-MATRIX.md), [integration design](docs/INTEGRATION-DESIGN.md) and [roadmap](ROADMAP.md). Development candidate; live acceptance pending.
