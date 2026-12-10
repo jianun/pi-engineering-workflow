@@ -13,8 +13,8 @@ process.on("SIGINT",stop);process.on("SIGTERM",stop);
 let reviewId="",backend="unknown";
 async function read(stream){let size=0;const chunks=[];for await(const chunk of stream){size+=chunk.length;if(size>1000000)throw Error("Input too large");chunks.push(chunk);}return Buffer.concat(chunks).toString("utf8");}
 try{
- const {values:v}=parseArgs({options:{strategy:{type:"string"},backend:{type:"string"},request:{type:"string"},fixture:{type:"string"},"allow-send":{type:"boolean"},help:{type:"boolean"}},strict:true});
- if(v.help){process.stdout.write("eng-review --strategy single|parallel|design --backend mock|http [--request FILE] [--fixture FILE] [--allow-send]\\n".replace("\\n","\n"));}
+ const {values:v}=parseArgs({options:{strategy:{type:"string"},scope:{type:"string"},backend:{type:"string"},request:{type:"string"},fixture:{type:"string"},"allow-send":{type:"boolean"},help:{type:"boolean"}},strict:true});
+ if(v.help){process.stdout.write("eng-review --strategy single|parallel|design [--scope auto|standards|specification|full] --backend mock|http [--request FILE] [--fixture FILE] [--allow-send]\\n".replace("\\n","\n"));}
  else{
   backend=v.backend??"unknown";
   if(!["mock","http"].includes(backend))throw Error("Unknown backend");
@@ -25,7 +25,8 @@ try{
   const strategy=v.strategy??"single";
   if(!["single","parallel","design"].includes(strategy))throw Error("Unknown strategy");
   if(strategy!=="single"&&backend!=="http")throw Error("Multi-call CLI requires HTTP backend");
-  const result=await (strategy==="parallel"?parallelReview:strategy==="design"?designAlternatives:review)(request,adapter,abort.signal);
+  if(v.scope!==undefined&&(strategy!=="parallel"||!["auto","standards","specification","full"].includes(v.scope)))throw Error("Invalid scope for strategy");
+  const result=await (strategy==="parallel"?parallelReview(request,adapter,abort.signal,v.scope??"auto"):strategy==="design"?designAlternatives(request,adapter,abort.signal):review(request,adapter,abort.signal));
   process.stdout.write(JSON.stringify(result)+"\n");
   process.exitCode={completed:0,incomplete:1,failed:1,cancelled:130,timeout:124}[result.status];
  }

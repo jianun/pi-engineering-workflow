@@ -51,3 +51,7 @@ Added native-first portable Core CLI guidance, separate host approval and trust 
 ## 0.1.0-alpha.7
 
 Added two-axis parallel review and three-brief design generation, with separate candidate outputs and explicit incomplete states. Human/primary-agent evidence verification and comparison remain required.
+
+## 0.1.0-alpha.7.1
+
+Separate requested/resolved scope from execution status. Distinguish not_applicable and unavailable. Default auto selects standards without requirements; explicit full preserves required-both semantics. Add scope regression tests.
