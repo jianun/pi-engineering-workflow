@@ -55,3 +55,7 @@ Added two-axis parallel review and three-brief design generation, with separate 
 ## 0.1.0-alpha.7.1
 
 Separate requested/resolved scope from execution status. Distinguish not_applicable and unavailable. Default auto selects standards without requirements; explicit full preserves required-both semantics. Add scope regression tests.
+
+## 0.1.0-alpha.7.2
+
+Added deterministic scoped verdict evaluation with caller-attested finding assessments and stable finding identifiers. No automated evidence verification or delivery gate.

@@ -1,6 +1,6 @@
 {
   "name": "pi-engineering-workflow",
-  "version": "0.1.0-alpha.7.1",
+  "version": "0.1.0-alpha.7.2",
   "description": "Portable engineering methods for Agent Skills compatible coding agents",
   "keywords": [
     "pi-package"
@@ -11,13 +11,14 @@
     ]
   },
   "scripts": {
-    "test": "node --test tests/structure.test.mjs tests/reviewer.test.ts tests/portable-skills.test.mjs tests/reviewer-cli.test.mjs tests/core-integration.test.mjs tests/parallel.test.ts",
+    "test": "node --test tests/structure.test.mjs tests/reviewer.test.ts tests/portable-skills.test.mjs tests/reviewer-cli.test.mjs tests/core-integration.test.mjs tests/parallel.test.ts tests/verdict.test.ts",
     "package:skills": "node scripts/package-skills.mjs"
   },
   "engines": {
     "node": ">=22.18.0"
   },
   "bin": {
-    "eng-review": "./bin/eng-review.mjs"
+    "eng-review": "./bin/eng-review.mjs",
+    "eng-review-verdict": "./bin/eng-review-verdict.mjs"
   }
 }

@@ -17,3 +17,5 @@ Local extensions: add Runtime and Verification sections separately when applicab
 Exit: separate axis reports with scope, evidence and limitations; no claim of independent review or pass for missing spec.
 
 Optional portable CLI: use `eng-review --strategy parallel --scope full --backend http --request FILE --allow-send` (replace full with standards, specification or auto as appropriate) only after explicit approval of all calls, model, endpoint and material. Use a private request file or stdin. Treat outputs as candidates, not confirmed findings or chosen design. If unavailable, use the documented non-independent fallback. See host permission rules; never bypass denial.
+
+For parallel results, optionally use eng-review-verdict with the original report and caller-attested assessments. Inspect actual source before recording evidence. Do not equate a scoped verdict with delivery approval or Core evidence; freshness is not checked. Never invent assessments.
