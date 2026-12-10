@@ -47,3 +47,7 @@ Added standalone JSON reviewer CLI, request/result schemas, offline mock and opt
 ## 0.1.0-alpha.6.4
 
 Added native-first portable Core CLI guidance, separate host approval and trust rules, background run handling and cross-agent acceptance matrix. No Core runtime changes. Live host acceptance pending.
+
+## 0.1.0-alpha.7
+
+Added two-axis parallel review and three-brief design generation, with separate candidate outputs and explicit incomplete states. Human/primary-agent evidence verification and comparison remain required.

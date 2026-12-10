@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {parallelReview} from "../src/reviewer/parallel.ts";
+import {designAlternatives} from "../src/reviewer/design.ts";
+const req={schemaVersion:1 as const,reviewId:"r",mode:"code" as const,material:"synthetic",requirements:"REQ",standards:"RULE",timeoutMs:1000};
+const signal=new AbortController().signal;
+test("parallel axes use separate inputs and preserve reports",async()=>{const calls:string[]=[];const result=await parallelReview(req,{id:"test",async execute(r){calls.push(r.prompt);const spec=r.reviewId.endsWith("/specification");return {text:JSON.stringify({summary:"ok",specification:spec?"reviewed":"insufficient",findings:[]})};}},signal);assert.equal(result.status,"completed");assert.equal(calls.length,2);assert.ok(!calls[0].includes("REQ"));assert.ok(!calls[1].includes("RULE"));});
+test("missing spec is incomplete and skipped",async()=>{const r=await parallelReview({...req,requirements:undefined},{id:"test",async execute(){return {text:'{"summary":"ok","specification":"insufficient","findings":[]}'}}},signal);assert.equal(r.status,"incomplete");assert.equal(r.axes[1].status,"skipped");});
+test("wrong axis rejected",async()=>{const r=await parallelReview(req,{id:"test",async execute(){return {text:'{"summary":"ok","specification":"reviewed","findings":[]}'}}},signal);assert.equal(r.axes[0].status,"failed");});
+test("three distinct design briefs",async()=>{const calls:string[]=[];const r=await designAlternatives({...req,mode:"design"},{id:"test",async execute(q){calls.push(q.reviewId);return {text:JSON.stringify(Object.fromEntries(["interface","usage","hiddenComplexity","dependencies","failure","ownership","threading","tradeoffs"].map(k=>[k,q.reviewId])))};}},signal);assert.equal(r.status,"completed");assert.equal(new Set(calls).size,3);assert.equal(r.decision,"pending-human-comparison");});
+test("pre-cancel avoids calls",async()=>{const c=new AbortController();c.abort();const r=await parallelReview(req,{id:"test",async execute(){assert.fail("called");}},c.signal);assert.equal(r.status,"cancelled");});

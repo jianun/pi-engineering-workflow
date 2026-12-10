@@ -15,3 +15,5 @@ When independent read-only sessions exist, dispatch both axes with fresh context
 Local extensions: add Runtime and Verification sections separately when applicable. Trace lifetime, concurrency and failure scenarios using domain references. Challenge each finding against counterexamples and existing safeguards. Record location, evidence, impact, recommendation, severity and confirmed/uncertain/rejected status. Do not report rejected findings as defects. Distinguish missing evidence from failure. Review-only tasks do not edit code.
 
 Exit: separate axis reports with scope, evidence and limitations; no claim of independent review or pass for missing spec.
+
+Optional portable CLI: use `eng-review --strategy parallel --backend http --request FILE --allow-send` only after explicit approval of all calls, model, endpoint and material. Use a private request file or stdin. Treat outputs as candidates, not confirmed findings or chosen design. If unavailable, use the documented non-independent fallback. See host permission rules; never bypass denial.

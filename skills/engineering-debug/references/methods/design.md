@@ -11,3 +11,5 @@ For consequential interface changes frame constraints, dependency categories and
 For deepening, establish behavior tests at the new interface before retiring redundant shallow tests. Preserve distinct coverage and project-required traceability; never delete tests solely because they are old. This is a local safeguard.
 
 Exit: chosen design, alternatives, contracts, test seams and acceptance criteria, or blocked decision. No implementation in design-only scope.
+
+Optional portable CLI: use `eng-review --strategy design --backend http --request FILE --allow-send` only after explicit approval of all calls, model, endpoint and material. Use a private request file or stdin. Treat outputs as candidates, not confirmed findings or chosen design. If unavailable, use the documented non-independent fallback. See host permission rules; never bypass denial.
