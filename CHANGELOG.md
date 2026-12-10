@@ -15,3 +15,7 @@ Added nine domain references, selective loading guidance and synthetic acceptanc
 ## 0.1.0-alpha.3.1
 
 Expanded five upstream methods into procedural local references, archived linked artifacts, documented deviations and added method acceptance checks.
+
+## 0.1.0-alpha.4
+
+Added advisory workflow state engine, conservative intent routing, decision frontier API, Pi command adapter and CI tests. Live compatibility and test results pending.
