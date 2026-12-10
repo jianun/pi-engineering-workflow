@@ -16,3 +16,7 @@ Use available Engineering Core tools for configured verification, respecting app
 ## Upstream method adapter
 
 Consult [Pi compatibility adapter](../../references/upstream-adapter.md) for the applicable discipline. Local scope and approval rules take precedence.
+
+## Domain selection
+
+For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.

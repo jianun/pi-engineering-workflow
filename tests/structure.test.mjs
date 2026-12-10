@@ -18,3 +18,12 @@ test('six named skills have metadata and evidence rules', () => {
   assert.match(s,/Evidence and limits/);
  }
 });
+
+test('domain references and skill links exist', () => {
+ const index = read('references/domain/INDEX.md');
+ for (const name of ['cpp','concurrency','lifecycle','state-machine','android-hal','mqtt-soa','recovery','testing','architecture']) {
+  assert.ok(index.includes(name+'.md'));
+  assert.ok(read('references/domain/'+name+'.md').startsWith('# '));
+ }
+ for (const name of readdirSync(new URL('skills/',root))) assert.match(read('skills/'+name+'/SKILL.md'), /references\/domain\/INDEX\.md/);
+});
