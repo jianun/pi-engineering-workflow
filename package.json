@@ -1,0 +1,16 @@
+{
+  "name": "pi-engineering-workflow",
+  "version": "0.1.0-alpha.2",
+  "description": "Skills-first engineering workflows for Pi",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "scripts": {
+    "test": "node --test tests/structure.test.mjs"
+  }
+}
