@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/mattpocock/skills",
+  "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+  "license": "MIT",
+  "mode": "reference-only",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499"
+    },
+    {
+      "path": "skills/engineering/tdd/SKILL.md",
+      "blob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985"
+    },
+    {
+      "path": "skills/engineering/code-review/SKILL.md",
+      "blob": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0"
+    },
+    {
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "blob": "3f63c8146dd2604b419c929e9876b90c30d410e9"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "blob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12"
+    },
+    {
+      "path": "skills/productivity/grilling/SKILL.md",
+      "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce"
+    }
+  ]
+}

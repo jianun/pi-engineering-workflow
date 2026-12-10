@@ -1,3 +1,5 @@
-# Upstream integration
+# Upstream reference integration
 
-Matt Pocock's skills (https://github.com/mattpocock/skills) are candidates for a later audit. No upstream files are bundled or claimed compatible in this baseline. Verify exact commit, license and tool dependencies before importing.
+The pinned Matt Pocock sources under matt/ are audit references, not installed skills. Their MIT notice is retained. Only the five entry documents are included; linked supporting files and scripts are not bundled. Do not invoke these documents as complete workflows. The local adapters are authoritative for execution and approval.
+
+Review changes to the pinned commit and all dependencies before updating. Never automatically follow main.
