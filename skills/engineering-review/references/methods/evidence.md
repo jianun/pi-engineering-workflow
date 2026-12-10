@@ -21,3 +21,5 @@ After approval and only when dependencies are satisfied: eng --project "$PROJECT
 ## Common rules
 
 Follow configured dependency order. Do not start coverage unless requested. Never bypass approval or write the mailbox. Report current Core verdict and per-task state/run ID, distinguishing build from test. RED requires the expected failing assertion, GREEN executed passing tests; a generic failure or build pass alone is insufficient. Re-query evidence after relevant edits and before final verification claims. Core determines freshness; do not recalculate it. A verified verdict does not prove specification satisfaction. Keep logs private and redact secrets. Review-only and design-only work must not start tasks without explicit scope expansion.
+
+For code delivery, optionally evaluate eng-quality-gate with approved project policy, freshly queried Core envelope, original parallel review, assessments, reconstructed current request and caller-attested scope binding. Never weaken policy or invent evidence. Ready is advisory and does not authorize release. See package quality gate documentation. No gate required for design-only work.

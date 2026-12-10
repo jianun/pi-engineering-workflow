@@ -63,3 +63,7 @@ Added deterministic scoped verdict evaluation with caller-attested finding asses
 ## 0.1.0-alpha.7.3
 
 Bind parallel review to supplied material, requirements, standards, mode and scope; compare reconstructed current request in verdict evaluator. Stale material yields inconclusive. No repository snapshot collector.
+
+## 0.1.0-alpha.7.4
+
+Added advisory deterministic quality gate with explicit policy, Core evidence, recomputed review verdict and caller-attested scope binding. No release authorization or execution.
