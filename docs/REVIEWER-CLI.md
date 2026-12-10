@@ -1,0 +1,7 @@
+# Standalone reviewer CLI
+
+Requires Node 22.18+; no Pi SDK or dependencies for CLI. Run node bin/eng-review.mjs or npm link from a trusted checkout. Use --request FILE or stdin. Output is one JSON result on stdout (except --help). Exit codes: 0 completed, 1 review failed, 2 invalid CLI/configuration, 124 cooperative timeout, 130 cancelled. Completion is not quality approval. Mock results are synthetic, never independent model evidence.
+
+Offline: node bin/eng-review.mjs --backend mock --request request.json --fixture fixture.json. Fixture is a BackendResponse with text containing report JSON and optional model.
+
+HTTP candidate: set ENG_REVIEW_ENDPOINT to the exact approved HTTPS chat-completions endpoint and ENG_REVIEW_API_KEY securely in environment; supply explicit model in request and --allow-send. The caller must approve endpoint, model, confidentiality and material before sending. No auto-discovery, redirects, tools or model fallback. Provider-reported model must exactly match requested identity; aliases may fail. Never commit credentials or proprietary requests. The adapter has not been live-tested against a provider. Mock and HTTP are CLI backends; Pi SDK adapter remains optional and is not exposed by CLI until SDK validation. No Core approval bypass. Signals and deadlines are cooperative; stdin reading before request validation is not covered by review timeout. JSON schemas describe candidate wire contracts; runtime validation is handwritten, not a general JSON Schema validator.

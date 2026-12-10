@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "reviewId",
+    "mode",
+    "material",
+    "timeoutMs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "reviewId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "mode": {
+      "enum": [
+        "code",
+        "design",
+        "architecture"
+      ]
+    },
+    "material": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000,
+      "pattern": "\\S"
+    },
+    "requirements": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "standards": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "model": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600000
+    }
+  }
+}

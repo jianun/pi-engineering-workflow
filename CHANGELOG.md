@@ -39,3 +39,7 @@ Added versioned portable reviewer contracts, mock backend, structured outcomes, 
 ## 0.1.0-alpha.6.2
 
 Packaged six standalone skills with canonical templates, bundled references and pinned upstream archive. Added reproducible packaging and standalone copy tests. Cross-agent installer and live acceptance pending.
+
+## 0.1.0-alpha.6.3
+
+Added standalone JSON reviewer CLI, request/result schemas, offline mock and opt-in HTTPS chat-completions backend candidate. Live provider and Pi SDK verification pending.
