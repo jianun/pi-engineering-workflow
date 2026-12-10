@@ -1,0 +1,10 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,cpSync,readFileSync,rmSync,existsSync,readdirSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,dirname,resolve,relative,isAbsolute} from "node:path";
+import {fileURLToPath} from "node:url";
+import {execFileSync} from "node:child_process";
+const root=fileURLToPath(new URL("../",import.meta.url));
+test("generated packages match canonical sources",()=>execFileSync(process.execPath,[join(root,"scripts/package-skills.mjs"),"--check"]));
+test("each skill survives standalone copy",()=>{const temp=mkdtempSync(join(tmpdir(),"skill-"));try{for(const name of readdirSync(join(root,"skills"))){const dest=join(temp,name);cpSync(join(root,"skills",name),dest,{recursive:true});const entry=readFileSync(join(dest,"SKILL.md"),"utf8");for(const m of entry.matchAll(/\]\(([^)]+)\)/g)){const target=resolve(dest,m[1]);const rel=relative(dest,target);assert.ok(!rel.startsWith("..")&&!isAbsolute(rel));assert.ok(existsSync(target),target);}const lock=JSON.parse(readFileSync(join(root,"upstream/skills.lock.json"),"utf8"));for(const e of lock.files)assert.ok(existsSync(join(dest,"upstream/matt",e.path)));for(const method of ["design","debug","tdd","review"]){const p=join(dest,"references/methods",method+".md");const content=readFileSync(p,"utf8");for(const m of content.matchAll(/\.\.\/\.\.\/upstream\/[^\s]+\//g))assert.ok(existsSync(resolve(dirname(p),m[0])));}}}finally{rmSync(temp,{recursive:true,force:true});}});

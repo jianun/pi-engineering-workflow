@@ -5,7 +5,9 @@
 - alpha.5.1: Skills-first architecture simplification.
 - alpha.6: Independent reviewer MVP using Pi SDK.
 - alpha.6.1: Platform-independent reviewer contract.
-- alpha.6.2: Standalone reviewer CLI and verified Pi adapter.
+- alpha.6.2: Universal Agent Skills compatibility.
+- alpha.6.3: Standalone reviewer CLI and verified backend.
+- alpha.6.4: Cross-agent Core integration.
 - alpha.7: Parallel review and Design It Twice.
 - beta.1: Adaptive engineering methods.
 - beta.2: Knowledge integration.

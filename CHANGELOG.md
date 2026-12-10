@@ -35,3 +35,7 @@ Added opt-in material-only independent reviewer candidate and report validation 
 ## 0.1.0-alpha.6.1
 
 Added versioned portable reviewer contracts, mock backend, structured outcomes, cooperative deadline and explicit model mismatch checks. Moved Pi SDK to adapter. CLI and live SDK acceptance pending.
+
+## 0.1.0-alpha.6.2
+
+Packaged six standalone skills with canonical templates, bundled references and pinned upstream archive. Added reproducible packaging and standalone copy tests. Cross-agent installer and live acceptance pending.
