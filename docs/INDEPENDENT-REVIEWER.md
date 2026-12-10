@@ -1,3 +1,5 @@
 # Independent reviewer MVP candidate
 
 The skills package remains independently installable. The reviewer extension is opt-in, not registered in the package manifest. Do not enable on proprietary projects until SDK 1.8.0 compatibility, resource isolation, model selection and Guard integration are verified. Candidate invocation after validation: pi -e /absolute/path/extensions/reviewer.ts. The tool takes explicitly supplied material and optional requirements, asks for interactive approval, uses a fresh in-memory session with no tools, and returns unconfirmed structured findings. It does not collect diffs, read files, run builds, route models, change files, or assert evidence. The parent must verify findings against actual source. Model selection currently follows SDK defaults; do not use where that violates policy. Cancellation is cooperative, not a hard process timeout. No parallel review yet. SDK references: https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md. Exact pinned SDK typecheck and live acceptance pending.
+
+The portable contract supersedes the original function backend; see [portable reviewer](PORTABLE-REVIEWER.md).

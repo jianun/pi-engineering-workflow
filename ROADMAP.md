@@ -4,6 +4,8 @@
 - alpha.4–5: Experimental runtime (superseded).
 - alpha.5.1: Skills-first architecture simplification.
 - alpha.6: Independent reviewer MVP using Pi SDK.
+- alpha.6.1: Platform-independent reviewer contract.
+- alpha.6.2: Standalone reviewer CLI and verified Pi adapter.
 - alpha.7: Parallel review and Design It Twice.
 - beta.1: Adaptive engineering methods.
 - beta.2: Knowledge integration.

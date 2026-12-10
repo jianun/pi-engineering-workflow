@@ -1,7 +1,15 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {review} from "../src/reviewer/controller.ts";
+import {mockBackend} from "../src/reviewer/adapters/mock.ts";
+import type {ReviewRequest,ReviewerBackend} from "../src/reviewer/backend.ts";
+const request:ReviewRequest={schemaVersion:1,reviewId:"test",mode:"code",material:"example",timeoutMs:1000};
 const signal=new AbortController().signal;
-test("valid independent report remains unconfirmed",async()=>{const r=await review({material:"example"},async()=>JSON.stringify({summary:"ok",specification:"insufficient",findings:[]}),signal);assert.equal(r.verification,"unconfirmed");});
-test("reject malformed and unsupported reports",async()=>{await assert.rejects(review({material:"x"},async()=> "bad",signal));await assert.rejects(review({material:"x"},async()=>JSON.stringify({summary:"ok",specification:"reviewed",findings:[]}),signal));});
-test("cancel before backend",async()=>{const c=new AbortController();c.abort();await assert.rejects(review({material:"x"},async()=>{throw Error("unexpected call")},c.signal),/cancelled/);});
+const valid=JSON.stringify({summary:"ok",specification:"insufficient",findings:[]});
+test("portable mock report remains unconfirmed",async()=>{const r=await review(request,mockBackend({text:valid}),signal);assert.equal(r.status,"completed");if(r.status==="completed")assert.equal(r.report.verification,"unconfirmed");});
+test("malformed report fails",async()=>assert.equal((await review(request,mockBackend({text:"bad"}),signal)).status,"failed"));
+test("missing specification cannot be reviewed",async()=>assert.equal((await review(request,mockBackend({text:JSON.stringify({summary:"ok",specification:"reviewed",findings:[]})}),signal)).status,"failed"));
+test("model mismatch fails",async()=>assert.equal((await review({...request,model:"approved"},mockBackend({text:valid,model:"other"}),signal)).status,"failed"));
+test("cancel before backend",async()=>{const c=new AbortController();c.abort();assert.equal((await review(request,mockBackend({text:valid}),c.signal)).status,"cancelled");});
+test("cooperative deadline",async()=>{const b:ReviewerBackend={id:"slow",async execute(_r,s){await new Promise<void>(resolve=>{const timer=setTimeout(resolve,100);s.addEventListener("abort",()=>{clearTimeout(timer);resolve();},{once:true});});return {text:valid};}};assert.equal((await review({...request,timeoutMs:5},b,signal)).status,"timeout");});
+test("invalid input fails",async()=>assert.equal((await review({...request,material:""},mockBackend({text:valid}),signal)).status,"failed"));
