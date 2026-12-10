@@ -13,9 +13,12 @@ Read [design principles](../../references/design.md) and [runtime review](../../
 
 Use available Engineering Core tools for configured verification, respecting approvals. Report actual terminal results and task IDs. Do not claim missing or stale evidence passed. Do not disclose confidential data or change unrelated files.
 
-## Upstream method adapter
+## Method execution
 
-Consult [Pi compatibility adapter](../../references/upstream-adapter.md) for the applicable discipline. Local scope and approval rules take precedence.
+Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
+
+- [tdd](../../references/methods/tdd.md)
+- [evidence](../../references/methods/evidence.md)
 
 ## Domain selection
 

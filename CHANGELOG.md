@@ -11,3 +11,7 @@ Pinned five upstream entry documents and MIT license; added local compatibility 
 ## 0.1.0-alpha.3
 
 Added nine domain references, selective loading guidance and synthetic acceptance scenarios. Runtime acceptance remains pending.
+
+## 0.1.0-alpha.3.1
+
+Expanded five upstream methods into procedural local references, archived linked artifacts, documented deviations and added method acceptance checks.
