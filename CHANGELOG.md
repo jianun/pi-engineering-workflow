@@ -27,3 +27,7 @@ Added read-only Core evidence adapter, agent stage tool, decision registration a
 ## 0.1.0-alpha.5.1
 
 Removed experimental runtime, fixed stages, duplicate evidence gate, custom checkpoints and mandatory tools. Retained conversational decision frontiers and all six skills. Aligned verification guidance with Core background notifications. Added standalone package checks. Live acceptance pending.
+
+## 0.1.0-alpha.6
+
+Added opt-in material-only independent reviewer candidate and report validation tests. SDK compatibility, model policy and live acceptance pending.

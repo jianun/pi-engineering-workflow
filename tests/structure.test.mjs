@@ -40,6 +40,6 @@ test('method references and pinned supporting artifacts exist', () => {
  const p=JSON.parse(read('package.json'));
  assert.equal(p.pi.extensions,undefined);
  assert.equal(p.dependencies,undefined);
- assert.equal(p.scripts.test,'node --test tests/structure.test.mjs');
+ assert.match(p.scripts.test,/tests\/structure\.test\.mjs/);
  assert.match(read('references/methods/evidence.md'),/do not poll/);
  });
