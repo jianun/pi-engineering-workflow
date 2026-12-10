@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {classify,risks} from "../src/policy/adaptive.ts";
+const base={schemaVersion:1,intent:"implement",localOnly:"yes",behaviorChange:"no",risks:Object.fromEntries(risks.map(k=>[k,"no"]))};
+test("trivial local change quick",()=>assert.equal(classify(base).depth,"quick"));
+test("unknown cannot be quick",()=>assert.equal(classify({...base,risks:{}}).depth,"standard"));
+test("behavior change standard",()=>assert.equal(classify({...base,behaviorChange:"yes"}).depth,"standard"));
+test("each high risk deep even with quick request",()=>{for(const k of risks)assert.equal(classify({...base,minimumDepth:"quick",risks:{...base.risks,[k]:"yes"}}).depth,"deep");});
+test("minimum depth escalates",()=>assert.equal(classify({...base,minimumDepth:"deep"}).depth,"deep"));
+test("read-only never requires execution",()=>{for(const intent of ["review","design"]){const r=classify({...base,intent,minimumDepth:"deep"});assert.equal(r.methods.core,"not_applicable");assert.equal(r.methods.qualityGate,"not_applicable");assert.equal(r.authorization,"not_granted");}});
+test("invalid facts rejected",()=>assert.throws(()=>classify({...base,risks:{concurrency:false}})));

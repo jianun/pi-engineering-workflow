@@ -67,3 +67,7 @@ Bind parallel review to supplied material, requirements, standards, mode and sco
 ## 0.1.0-alpha.7.4
 
 Added advisory deterministic quality gate with explicit policy, Core evidence, recomputed review verdict and caller-attested scope binding. No release authorization or execution.
+
+## 0.1.0-beta.1
+
+Adaptive policy and offline facts classifier, integrated into all six portable skills. No workflow runtime.

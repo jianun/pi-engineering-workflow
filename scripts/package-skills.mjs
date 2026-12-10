@@ -5,7 +5,7 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const check=process.argv.includes("--check");
 const read=p=>readFileSync(resolve(root,p),"utf8");
 const lock=JSON.parse(read("upstream/skills.lock.json"));
-const refs=["design.md","runtime.md",...["requirements","design","tdd","debug","review","evidence"].map(x=>"methods/"+x+".md"),...["INDEX","cpp","concurrency","lifecycle","state-machine","android-hal","mqtt-soa","recovery","testing","architecture"].map(x=>"domain/"+x+".md")].map(x=>"references/"+x);
+const refs=["design.md","runtime.md",...["requirements","design","tdd","debug","review","evidence","adaptive"].map(x=>"methods/"+x+".md"),...["INDEX","cpp","concurrency","lifecycle","state-machine","android-hal","mqtt-soa","recovery","testing","architecture"].map(x=>"domain/"+x+".md")].map(x=>"references/"+x);
 const resources=[...refs,...lock.files.map(e=>"upstream/matt/"+e.path)];
 for(const name of ["implement","debug","design","refactor","review","test"].map(n=>"engineering-"+n)){
  const dir=resolve(root,"skills",name);

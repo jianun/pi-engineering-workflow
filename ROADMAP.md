@@ -9,7 +9,8 @@
 - alpha.6.3: Standalone reviewer CLI and verified backend.
 - alpha.6.4: Cross-agent Core integration.
 - alpha.7: Parallel review and Design It Twice.
-- beta.1: Adaptive engineering methods.
+- alpha.7.1–7.4: Review scope, verdict, material freshness and advisory quality gate.
+- beta.1: Adaptive engineering methods and offline classifier.
 - beta.2: Knowledge integration.
 - rc.1: Standalone and combined acceptance.
 - v0.1.0: Stable release.
