@@ -71,3 +71,7 @@ Added advisory deterministic quality gate with explicit policy, Core evidence, r
 ## 0.1.0-beta.1
 
 Adaptive policy and offline facts classifier, integrated into all six portable skills. No workflow runtime.
+
+## 0.1.0-beta.1.1
+
+Added offline Core routing descriptor adapter and advisory response validation. No model switching, multi-model dispatch or budget enforcement.

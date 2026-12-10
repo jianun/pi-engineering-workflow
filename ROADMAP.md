@@ -11,6 +11,8 @@
 - alpha.7: Parallel review and Design It Twice.
 - alpha.7.1–7.4: Review scope, verdict, material freshness and advisory quality gate.
 - beta.1: Adaptive engineering methods and offline classifier.
+- beta.1.1: Advisory Core model routing integration.
+- beta.1.2: Consolidated documentation and examples.
 - beta.2: Knowledge integration.
 - rc.1: Standalone and combined acceptance.
 - v0.1.0: Stable release.

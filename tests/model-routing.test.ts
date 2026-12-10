@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {routingRequest,validateRoute} from "../src/policy/model-routing.ts";
+const i={schemaVersion:1,role:"standards_reviewer",facts:{schemaVersion:1,intent:"review",localOnly:"yes",behaviorChange:"no",risks:{concurrency:"yes"}},estimatedContextTokens:100,requiresTools:false,inventory:[{provider:"p",model:"m"}]};
+const r={protocol_version:2,advisory:true,role:"review",risk:"high",tier:"deep",provider:"p",model:"m",thinking:"high",inventory_verified:true};
+test("maps role and depth to Core descriptor",()=>{const d=routingRequest(i).descriptor;assert.equal(d.role,"review");assert.equal(d.risk,"high");assert.equal(d.requires_tools,false);});
+test("accepts matching advisory route without authorization",()=>assert.equal(validateRoute(i,r).authorization,"not_granted"));
+test("rejects downgrade",()=>assert.throws(()=>validateRoute(i,{...r,tier:"balanced"})));
+test("rejects inventory mismatch",()=>assert.throws(()=>validateRoute(i,{...r,model:"other"})));
+test("rejects role mismatch",()=>assert.throws(()=>validateRoute(i,{...r,role:"docs"})));
+test("rejects invalid role",()=>assert.throws(()=>routingRequest({...i,role:"unknown"})));
