@@ -1,0 +1,12 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {evaluateReview} from "../src/reviewer/verdict.ts";
+const finding={axis:"standards",severity:"high",location:"a:1",observation:"risk",evidence:"source",recommendation:"inspect"};
+const raw={schemaVersion:1,reviewId:"r",resolvedScope:"standards",status:"completed",axes:[{axis:"standards",status:"completed",report:{summary:"ok",specification:"insufficient",findings:[finding]}},{axis:"specification",status:"not_applicable"}]};
+const id=evaluateReview(raw,[]).findings[0].findingId;
+test("unverified findings cannot pass",()=>assert.equal(evaluateReview(raw,[]).verdict,"inconclusive"));
+test("confirmed high blocks",()=>assert.equal(evaluateReview(raw,[{findingId:id,status:"confirmed",evidence:"trace",assessor:"human"}]).verdict,"changes_required"));
+test("rejected finding permits scoped pass",()=>assert.equal(evaluateReview(raw,[{findingId:id,status:"rejected",evidence:"counterexample",assessor:"human"}]).verdict,"pass"));
+test("incomplete coverage cannot pass",()=>assert.equal(evaluateReview({...raw,status:"incomplete"},[{findingId:id,status:"rejected",evidence:"trace",assessor:"human"}]).verdict,"inconclusive"));
+test("unknown assessment rejected",()=>assert.throws(()=>evaluateReview(raw,[{findingId:"unknown",status:"confirmed",evidence:"trace",assessor:"human"}])));
+test("empty complete scoped report passes",()=>{const r=structuredClone(raw);r.axes[0].report!.findings=[];assert.equal(evaluateReview(r,[]).verdict,"pass");});

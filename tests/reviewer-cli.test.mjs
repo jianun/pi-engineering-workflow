@@ -1,0 +1,14 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+const cli=fileURLToPath(new URL("../bin/eng-review.mjs",import.meta.url));
+const req={schemaVersion:1,reviewId:"test",mode:"code",material:"synthetic",timeoutMs:1000};
+const run=(args,input)=>spawnSync(process.execPath,[cli,...args],{input:JSON.stringify(input),encoding:"utf8",timeout:5000});
+test("mock CLI JSON protocol",()=>{const dir=mkdtempSync(join(tmpdir(),"review-"));try{const fixture=join(dir,"fixture.json");writeFileSync(fixture,JSON.stringify({text:JSON.stringify({summary:"synthetic",specification:"insufficient",findings:[]})}));const r=run(["--backend","mock","--fixture",fixture],req);assert.equal(r.status,0,r.stderr);const result=JSON.parse(r.stdout);assert.equal(result.backend,"mock");assert.equal(result.report.verification,"unconfirmed");}finally{rmSync(dir,{recursive:true,force:true});}});
+test("invalid request rejected",()=>{const r=run(["--backend","mock"],null);assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).status,"failed");});
+test("HTTP requires explicit send approval",()=>{const r=run(["--backend","http"],{...req,model:"example"});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).status,"failed");});
+test("HTTP rejects insecure endpoint",async()=>{const {httpBackend}=await import("../src/reviewer/adapters/http.ts");assert.throws(()=>httpBackend("http://example.com","fake"));});

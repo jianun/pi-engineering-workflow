@@ -27,6 +27,26 @@
     {
       "path": "skills/productivity/grilling/SKILL.md",
       "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce"
+    },
+    {
+      "path": "skills/engineering/codebase-design/DEEPENING.md",
+      "blob": "cd94075cfd754d147555c5d747a16431ed4c7dd8"
+    },
+    {
+      "path": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+      "blob": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac"
+    },
+    {
+      "path": "skills/engineering/tdd/tests.md",
+      "blob": "7ab86479f925a1f9e8ba680af33cb3b12e015381"
+    },
+    {
+      "path": "skills/engineering/tdd/mocking.md",
+      "blob": "71cbfee674d93244ce81d1830b930ca9a69200bd"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "blob": "243198464a8401a7ba1d63b3708fa43c3d067665"
     }
   ]
 }

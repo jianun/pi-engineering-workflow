@@ -1,0 +1,3 @@
+# Upgrade and rollback
+
+Record installed commit, host configuration and Core version. Review diff and run npm test before switching to approved branch/commit. Preserve local configuration; do not overwrite Core or Guard. Remove obsolete alpha.4/5 manually registered workflow extension only after identifying it; current package is skills-only. Regenerate assessments after snapshot-aware finding ID changes. Review scope auto now selects standards without requirements; use explicit full when required. Reinstall copied skill directories as complete units, relink CLI if needed, verify discovery. Roll back to recorded commit and matching skill copies; old evidence must not be treated as current. No automatic deletion of session history.

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "reviewId",
+    "backend",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "reviewId": {
+      "type": "string"
+    },
+    "backend": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed",
+        "cancelled",
+        "timeout"
+      ]
+    },
+    "error": {
+      "type": "string"
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "summary",
+        "specification",
+        "findings",
+        "verification"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "specification": {
+          "enum": [
+            "reviewed",
+            "insufficient"
+          ]
+        },
+        "verification": {
+          "const": "unconfirmed"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "severity",
+              "axis",
+              "location",
+              "observation",
+              "evidence",
+              "recommendation"
+            ],
+            "properties": {
+              "severity": {
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "axis": {
+                "enum": [
+                  "standards",
+                  "specification"
+                ]
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recommendation": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "report"
+        ],
+        "not": {
+          "required": [
+            "error"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "error"
+        ],
+        "not": {
+          "required": [
+            "report"
+          ]
+        }
+      }
+    }
+  ]
+}

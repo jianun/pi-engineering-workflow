@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {reviewSnapshot,checkFreshness} from "../src/reviewer/snapshot.ts";
+import {parallelReview} from "../src/reviewer/parallel.ts";
+import {evaluateReview} from "../src/reviewer/verdict.ts";
+const req={schemaVersion:1 as const,reviewId:"r",mode:"code" as const,material:"source",requirements:"req",standards:"rule",timeoutMs:1000};
+test("material and requirements and standards and mode bind snapshot",()=>{const s=reviewSnapshot(req,"full");for(const patch of [{material:"changed"},{requirements:"changed"},{standards:"changed"},{mode:"design" as const}])assert.equal(checkFreshness(s,{...req,...patch},"full"),"stale");assert.equal(checkFreshness(s,req,"standards"),"stale");});
+test("operational metadata does not invalidate material",()=>assert.equal(checkFreshness(reviewSnapshot(req,"full"),{...req,reviewId:"new",timeoutMs:2000,model:"new"},"full"),"material_matches"));
+test("missing snapshot or current input is not checked",()=>{assert.equal(checkFreshness(undefined,req,"full"),"not_checked");assert.equal(checkFreshness(reviewSnapshot(req,"full"),undefined,"full"),"not_checked");});
+test("malformed snapshot rejected",()=>assert.throws(()=>checkFreshness({digest:"bad"},req,"full")));
+test("parallel report binds material and stale verdict is inconclusive",async()=>{const r=await parallelReview(req,{id:"test",async execute(q){return {text:JSON.stringify({summary:"ok",specification:q.reviewId.endsWith("/specification")?"reviewed":"insufficient",findings:[]})};}},new AbortController().signal);assert.equal(evaluateReview(r,[],"high",req).freshness,"material_matches");assert.equal(evaluateReview(r,[],"high",req).verdict,"pass");const stale=evaluateReview(r,[],"high",{...req,material:"changed"});assert.equal(stale.freshness,"stale");assert.equal(stale.verdict,"inconclusive");});

@@ -1,7 +1,7 @@
 {
   "name": "pi-engineering-workflow",
-  "version": "0.1.0-alpha.2",
-  "description": "Skills-first engineering workflows for Pi",
+  "version": "0.1.0-beta.1.2",
+  "description": "Portable engineering methods for Agent Skills compatible coding agents",
   "keywords": [
     "pi-package"
   ],
@@ -11,6 +11,17 @@
     ]
   },
   "scripts": {
-    "test": "node --test tests/structure.test.mjs"
+    "test": "node --test tests/structure.test.mjs tests/reviewer.test.ts tests/portable-skills.test.mjs tests/reviewer-cli.test.mjs tests/core-integration.test.mjs tests/parallel.test.ts tests/verdict.test.ts tests/snapshot.test.ts tests/quality-gate.test.ts tests/adaptive.test.ts tests/model-routing.test.ts tests/documentation.test.mjs",
+    "package:skills": "node scripts/package-skills.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "eng-review": "./bin/eng-review.mjs",
+    "eng-review-verdict": "./bin/eng-review-verdict.mjs",
+    "eng-quality-gate": "./bin/eng-quality-gate.mjs",
+    "eng-workflow-plan": "./bin/eng-workflow-plan.mjs",
+    "eng-model-plan": "./bin/eng-model-plan.mjs"
   }
 }

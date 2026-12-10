@@ -1,0 +1,7 @@
+# Portable reviewer
+
+The public contract is ReviewRequest, ReviewResult and ReviewerBackend in src/reviewer/backend.ts. No SDK types cross the boundary. Controller owns prompt construction, input validation, cooperative deadline and report validation. Backend owns execution and reports actual model identity when available. Explicit requested model must match returned identity; the candidate Pi adapter rejects explicit model requests until selection is implemented. Without an explicit model, SDK defaults remain unverified; do not enable on restricted projects. No implicit model switching or Core dependency.
+
+The mock backend exercises the controller without Pi or network access. The optional Pi adapter is the only SDK-dependent backend. The Pi extension is a separate host integration, not auto-loaded. Other backends and CLI are future work. No generic agent runtime, evidence engine or permission system. Human approval belongs to host integration; callers must authorize material and model before calling controller. No secrets or raw backend errors in returned failure messages. Findings remain unconfirmed. Cancellation and deadlines require backend cooperation; a noncooperative backend can hang. No OS sandbox claim.
+
+Version 1 contracts are candidates; JSON schema files and CLI validation are planned for alpha.6.2. SDK 1.8.0 typecheck and live isolation remain mandatory before enabling the Pi adapter.

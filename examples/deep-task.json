@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "intent": "implement",
+  "localOnly": "yes",
+  "behaviorChange": "yes",
+  "risks": {
+    "concurrency": "yes",
+    "lifecycle": "yes"
+  }
+}

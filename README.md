@@ -1,5 +1,5 @@
-# Pi Engineering Workflow
+# Universal Engineering Workflow
 
-Phase 1 skills baseline, version 0.1.0-alpha.2. A skills-first package for Pi Coding Agent that reuses Engineering Core for approved build and test tasks.
+Version 0.1.0-beta.1.2 (draft beta). Portable engineering skills, adaptive policy, optional reviewer and advisory quality gate. Core and Guard remain independent.
 
-See [installation](docs/INSTALLATION.md), [design](DESIGN.md), and [roadmap](ROADMAP.md). This is a development candidate, not a validated release.
+Start with [documentation index](docs/INDEX.md), [quick start](docs/QUICK-START.md), [installation](docs/INSTALLATION.md), [user guide](docs/USER-GUIDE.md) and [design specification](DESIGN.md). See [roadmap](ROADMAP.md). Static/mock CI does not establish live host/provider acceptance. No automatic release authorization.

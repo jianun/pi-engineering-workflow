@@ -1,0 +1,5 @@
+# Universal Agent Skills packaging
+
+Canonical skill entry templates live in shared/skills; canonical shared methods and domain references remain in references/ and pinned upstream in upstream/. Run npm run package:skills after editing canonical sources. Generated skills/ directories are committed so installers can copy any single directory without a build step. Each contains the full shared reference set and pinned upstream archive including license. This deliberately trades disk duplication for simple reliable packaging; progressive loading still applies. Do not edit generated copies. CI checks byte equality and standalone copy links. Archived upstream scripts are reference-only and must not be executed automatically.
+
+Pi, OpenCode, Codex and Claude Code are target hosts, not verified compatibility claims. Skills use host tools and Core where authorized; native Core tool names are Pi-specific and non-Pi managed execution integration is deferred to alpha.6.4. Without supported managed execution, report verification unavailable. Do not bypass approvals via shell. Reviewer CLI is deferred to alpha.6.3. No new SDK or installer dependency.
