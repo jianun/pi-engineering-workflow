@@ -43,3 +43,7 @@ Packaged six standalone skills with canonical templates, bundled references and 
 ## 0.1.0-alpha.6.3
 
 Added standalone JSON reviewer CLI, request/result schemas, offline mock and opt-in HTTPS chat-completions backend candidate. Live provider and Pi SDK verification pending.
+
+## 0.1.0-alpha.6.4
+
+Added native-first portable Core CLI guidance, separate host approval and trust rules, background run handling and cross-agent acceptance matrix. No Core runtime changes. Live host acceptance pending.
