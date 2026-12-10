@@ -1,5 +1,6 @@
 import type {ReviewRequest,ReviewerBackend} from "./backend.ts";
 import {parseRequest} from "./request.ts";
+import {reviewSnapshot} from "./snapshot.ts";
 import {parseReport} from "./report.ts";
 type Axis="standards"|"specification";
 export type ReviewScope="auto"|"standards"|"specification"|"full";
@@ -8,6 +9,7 @@ export async function parallelReview(input:ReviewRequest,backend:ReviewerBackend
  const r=parseRequest(JSON.stringify(input));
  if(!["auto","standards","specification","full"].includes(scope))throw Error("Invalid review scope");
  const resolvedScope=scope==="auto"?(r.requirements?.trim()?"full":"standards"):scope;
+ const snapshot=reviewSnapshot(r,resolvedScope);
  const deadline=AbortSignal.timeout(r.timeoutMs), combined=AbortSignal.any([signal,deadline]);
  async function axis(a:Axis){
   const base={axis:a,reviewId:r.reviewId+"/"+a};
@@ -26,5 +28,5 @@ export async function parallelReview(input:ReviewRequest,backend:ReviewerBackend
   }catch{return fail(signal.aborted?"cancelled":deadline.aborted?"timeout":"failed");}
  }
  const axes=await Promise.all([axis("standards"),axis("specification")]);
- return {schemaVersion:1,reviewId:r.reviewId,backend:backend.id,requestedScope:scope,resolvedScope,status:signal.aborted?"cancelled":deadline.aborted?"timeout":axes.every(a=>a.status==="completed"||a.status==="not_applicable")?"completed":"incomplete",axes,verification:"unconfirmed"};
+ return {schemaVersion:1,reviewId:r.reviewId,backend:backend.id,requestedScope:scope,resolvedScope,snapshot,status:signal.aborted?"cancelled":deadline.aborted?"timeout":axes.every(a=>a.status==="completed"||a.status==="not_applicable")?"completed":"incomplete",axes,verification:"unconfirmed"};
 }

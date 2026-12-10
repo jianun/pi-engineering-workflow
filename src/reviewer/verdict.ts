@@ -1,12 +1,15 @@
+import {checkFreshness} from "./snapshot.ts";
+import type {ReviewRequest} from "./backend.ts";
 import {createHash} from "node:crypto";
 import {parseReport,type Finding} from "./report.ts";
 export type Assessment={findingId:string;status:"confirmed"|"uncertain"|"rejected";evidence:string;assessor:string};
 export type Verdict="pass"|"pass_with_comments"|"changes_required"|"inconclusive";
 const hash=(s:string)=>createHash("sha256").update(s).digest("hex");
-export function evaluateReview(raw:unknown,assessments:Assessment[],blocking:"high"|"medium"|"low"|"critical"="high"){
+export function evaluateReview(raw:unknown,assessments:Assessment[],blocking:"high"|"medium"|"low"|"critical"="high",current?:ReviewRequest){
  const r=raw as any;
  const levels=["critical","high","medium","low"];
  if(!r||r.schemaVersion!==1||typeof r.reviewId!=="string"||!r.reviewId.trim()||!["standards","specification","full"].includes(r.resolvedScope)||!["completed","incomplete","cancelled","timeout"].includes(r.status)||!Array.isArray(r.axes)||r.axes.length!==2||!levels.includes(blocking)||!Array.isArray(assessments))throw Error("Invalid evaluation input");
+ const freshness=checkFreshness(r.snapshot,current,r.resolvedScope);
  const findings:(Finding & {findingId:string})[]=[];
  let complete=r.status==="completed";
  for(const axis of ["standards","specification"]){
@@ -18,7 +21,7 @@ export function evaluateReview(raw:unknown,assessments:Assessment[],blocking:"hi
   if(a.status!=="completed"){complete=false;continue;}
   const report=parseReport(JSON.stringify(a.report));
   if(report.specification!==(axis==="standards"?"insufficient":"reviewed")||report.findings.some(f=>f.axis!==axis))throw Error("Invalid axis report");
-  for(const [i,f] of report.findings.entries())findings.push({...f,findingId:hash(JSON.stringify([r.reviewId,axis,i,f]))});
+  for(const [i,f] of report.findings.entries())findings.push({...f,findingId:hash(JSON.stringify([r.reviewId,r.snapshot?.digest??null,axis,i,f]))});
  }
  const reportDigest=hash(JSON.stringify(raw));
  const ids=new Set(findings.map(f=>f.findingId)),map=new Map<string,Assessment>();
@@ -30,6 +33,6 @@ export function evaluateReview(raw:unknown,assessments:Assessment[],blocking:"hi
  const confirmed=results.filter(f=>f.assessment?.status==="confirmed");
  const unresolved=results.filter(f=>!f.assessment||f.assessment.status==="uncertain");
  const blockers=confirmed.filter(f=>levels.indexOf(f.severity)<=levels.indexOf(blocking));
- const verdict:Verdict=blockers.length?"changes_required":!complete||unresolved.length?"inconclusive":confirmed.length?"pass_with_comments":"pass";
- return {schemaVersion:1,reviewId:r.reviewId,reportDigest,scope:r.resolvedScope,executionStatus:r.status,coverageComplete:complete,blockingSeverity:blocking,verdict,findings:results,counts:{confirmed:confirmed.length,unresolved:unresolved.length,rejected:results.filter(f=>f.assessment?.status==="rejected").length},freshness:"not_checked",assessmentTrust:"caller_attested"};
+ const verdict:Verdict=freshness==="stale"?"inconclusive":blockers.length?"changes_required":!complete||unresolved.length?"inconclusive":confirmed.length?"pass_with_comments":"pass";
+ return {schemaVersion:1,reviewId:r.reviewId,reportDigest,scope:r.resolvedScope,executionStatus:r.status,coverageComplete:complete,blockingSeverity:blocking,verdict,findings:results,counts:{confirmed:confirmed.length,unresolved:unresolved.length,rejected:results.filter(f=>f.assessment?.status==="rejected").length},freshness,assessmentTrust:"caller_attested"};
 }

@@ -59,3 +59,7 @@ Separate requested/resolved scope from execution status. Distinguish not_applica
 ## 0.1.0-alpha.7.2
 
 Added deterministic scoped verdict evaluation with caller-attested finding assessments and stable finding identifiers. No automated evidence verification or delivery gate.
+
+## 0.1.0-alpha.7.3
+
+Bind parallel review to supplied material, requirements, standards, mode and scope; compare reconstructed current request in verdict evaluator. Stale material yields inconclusive. No repository snapshot collector.
