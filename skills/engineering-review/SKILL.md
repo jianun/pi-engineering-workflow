@@ -7,7 +7,7 @@ description: Review code, design or architecture without editing source.
 
 Establish scope and requirements. Inspect changes and related code. Evaluate specification, design, runtime safety and test coverage. Challenge each finding against counterexamples. Report location, evidence, impact, severity and recommendation. Distinguish uncertain concerns from confirmed defects. This is self-review, not independent review.
 
-Read [design principles](../../references/design.md) and [runtime review](../../references/runtime.md) when relevant.
+Read [design principles](references/design.md) and [runtime review](references/runtime.md) when relevant.
 
 ## Evidence and limits
 
@@ -17,9 +17,9 @@ Use available Engineering Core tools for configured verification, respecting app
 
 Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
 
-- [review](../../references/methods/review.md)
-- [evidence](../../references/methods/evidence.md)
+- [review](references/methods/review.md)
+- [evidence](references/methods/evidence.md)
 
 ## Domain selection
 
-For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
+For domain-sensitive work consult [domain reference index](references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.

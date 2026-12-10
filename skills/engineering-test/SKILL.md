@@ -7,7 +7,7 @@ description: Design, implement and execute software tests.
 
 Identify behavioral contracts and existing coverage. Select normal, boundary and failure cases. Prefer deterministic tests for asynchronous behavior. Implement tests when requested. Execute approved configured tasks and distinguish test failures from environment failures.
 
-Read [design principles](../../references/design.md) and [runtime review](../../references/runtime.md) when relevant.
+Read [design principles](references/design.md) and [runtime review](references/runtime.md) when relevant.
 
 ## Evidence and limits
 
@@ -17,9 +17,9 @@ Use available Engineering Core tools for configured verification, respecting app
 
 Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
 
-- [tdd](../../references/methods/tdd.md)
-- [evidence](../../references/methods/evidence.md)
+- [tdd](references/methods/tdd.md)
+- [evidence](references/methods/evidence.md)
 
 ## Domain selection
 
-For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
+For domain-sensitive work consult [domain reference index](references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.

@@ -7,7 +7,7 @@ description: Investigate and fix software defects.
 
 Reproduce or collect evidence. Trace the failure and distinguish hypotheses from confirmed causes. Prefer a minimal fix. Add regression tests where feasible. Run approved configured verification and report remaining uncertainty.
 
-Read [design principles](../../references/design.md) and [runtime review](../../references/runtime.md) when relevant.
+Read [design principles](references/design.md) and [runtime review](references/runtime.md) when relevant.
 
 ## Evidence and limits
 
@@ -17,11 +17,11 @@ Use available Engineering Core tools for configured verification, respecting app
 
 Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
 
-- [debug](../../references/methods/debug.md)
-- [tdd](../../references/methods/tdd.md)
-- [review](../../references/methods/review.md)
-- [evidence](../../references/methods/evidence.md)
+- [debug](references/methods/debug.md)
+- [tdd](references/methods/tdd.md)
+- [review](references/methods/review.md)
+- [evidence](references/methods/evidence.md)
 
 ## Domain selection
 
-For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
+For domain-sensitive work consult [domain reference index](references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.

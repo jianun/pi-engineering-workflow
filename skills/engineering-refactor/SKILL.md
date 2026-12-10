@@ -7,7 +7,7 @@ description: Improve code structure while preserving agreed behavior.
 
 Establish behavior baseline. Identify concrete design friction. Compare alternatives and define scope. Preserve contracts. Make incremental changes and run regression verification. Report any intentional behavior changes separately.
 
-Read [design principles](../../references/design.md) and [runtime review](../../references/runtime.md) when relevant.
+Read [design principles](references/design.md) and [runtime review](references/runtime.md) when relevant.
 
 ## Evidence and limits
 
@@ -17,11 +17,11 @@ Use available Engineering Core tools for configured verification, respecting app
 
 Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
 
-- [design](../../references/methods/design.md)
-- [tdd](../../references/methods/tdd.md)
-- [review](../../references/methods/review.md)
-- [evidence](../../references/methods/evidence.md)
+- [design](references/methods/design.md)
+- [tdd](references/methods/tdd.md)
+- [review](references/methods/review.md)
+- [evidence](references/methods/evidence.md)
 
 ## Domain selection
 
-For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
+For domain-sensitive work consult [domain reference index](references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.

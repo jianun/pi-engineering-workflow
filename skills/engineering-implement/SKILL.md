@@ -7,7 +7,7 @@ description: Implement new behavior or change existing functionality.
 
 Clarify requirements and acceptance criteria. Inspect affected code and project constraints. Assess risk; compare designs for high-risk changes. Implement focused changes and relevant tests. Run approved configured build and test tasks. Self-review against requirements and report results.
 
-Read [design principles](../../references/design.md) and [runtime review](../../references/runtime.md) when relevant.
+Read [design principles](references/design.md) and [runtime review](references/runtime.md) when relevant.
 
 ## Evidence and limits
 
@@ -17,12 +17,12 @@ Use available Engineering Core tools for configured verification, respecting app
 
 Read the following methods in order when applicable; their entry and exit conditions govern the workflow. Skip only with an explicit reason. Do not treat them as optional summaries.
 
-- [requirements](../../references/methods/requirements.md)
-- [design](../../references/methods/design.md)
-- [tdd](../../references/methods/tdd.md)
-- [review](../../references/methods/review.md)
-- [evidence](../../references/methods/evidence.md)
+- [requirements](references/methods/requirements.md)
+- [design](references/methods/design.md)
+- [tdd](references/methods/tdd.md)
+- [review](references/methods/review.md)
+- [evidence](references/methods/evidence.md)
 
 ## Domain selection
 
-For domain-sensitive work consult [domain reference index](../../references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
+For domain-sensitive work consult [domain reference index](references/domain/INDEX.md) and load only applicable references. Treat them as heuristics; cite project evidence for findings.
