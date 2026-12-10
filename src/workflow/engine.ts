@@ -34,6 +34,16 @@ export class Workflow {
    decisions:structuredClone([...this.decisions.values()]), history:structuredClone(this.history),
    verification:"unverified" as const};
  }
+ static restore(s: ReturnType<Workflow["snapshot"]>) {
+  const w=new Workflow(s.intent);
+  if(!Array.isArray(s.history)||!Array.isArray(s.decisions)||!["active","paused","cancelled","complete"].includes(s.status))throw Error("Invalid workflow snapshot");
+  for(const h of s.history){if(h.stage!==plans[s.intent][w.index])throw Error("Invalid history");w.advance(h.note);}
+  for(const d of s.decisions){if(w.status==="complete") {w.status="active";} w.addDecision(d.id,d.question,d.requires);if(d.answer!==undefined)w.answer(d.id,d.answer);}
+  if((s.status==="complete")!==(w.index===plans[s.intent].length))throw Error("Invalid terminal state");
+  w.status=s.status;
+  if(w.snapshot().stage!==s.stage)throw Error("Invalid stage");
+  return w;
+ }
  private active() { if(this.status!=="active") throw Error("Workflow is not active"); }
  addDecision(id:string,question:string,requires:string[]=[]) {
   this.active();

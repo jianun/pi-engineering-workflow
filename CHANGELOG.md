@@ -19,3 +19,7 @@ Expanded five upstream methods into procedural local references, archived linked
 ## 0.1.0-alpha.4
 
 Added advisory workflow state engine, conservative intent routing, decision frontier API, Pi command adapter and CI tests. Live compatibility and test results pending.
+
+## 0.1.0-alpha.5
+
+Added read-only Core evidence adapter, agent stage tool, decision registration and session checkpoints. Candidate; live acceptance pending.
