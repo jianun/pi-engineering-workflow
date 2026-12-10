@@ -1,0 +1,5 @@
+# Engineering Core evidence contract
+
+Discover actual Core tools and configured tasks. Core owns verification, fingerprints, dependencies and approval. Use project_context, task_start and workflow_status when available. For background runs report the run ID and end the turn; rely on Core notifications, do not poll or call task_wait unless explicitly asked to wait. Follow configured dependency order. Do not start coverage unless requested. Do not retry uncertain runs or repair blocked prerequisites. Never bypass approval or write the mailbox. Without Core report managed verification unavailable.
+
+Report current Core verdict and per-task state/run ID, distinguishing build from test. RED requires the expected failing assertion, GREEN executed passing tests; a generic failure or build pass alone is insufficient. Re-query workflow_status after relevant edits and before final verification claims. Core determines freshness; do not recalculate it. A verified verdict does not prove specification satisfaction. Keep logs private and redact secrets.
