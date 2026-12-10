@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "facts": {
+    "schemaVersion": 1,
+    "intent": "implement",
+    "localOnly": "yes",
+    "behaviorChange": "yes",
+    "risks": {
+      "concurrency": "yes",
+      "lifecycle": "yes"
+    }
+  },
+  "role": "architect",
+  "estimatedContextTokens": 1000,
+  "requiresTools": false
+}

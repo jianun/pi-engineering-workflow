@@ -75,3 +75,7 @@ Adaptive policy and offline facts classifier, integrated into all six portable s
 ## 0.1.0-beta.1.1
 
 Added offline Core routing descriptor adapter and advisory response validation. No model switching, multi-model dispatch or budget enforcement.
+
+## 0.1.0-beta.1.2
+
+Consolidated design, installation, usage, configuration, commands, examples, security and maintenance documentation. Added synthetic offline examples and documentation smoke tests. No runtime feature changes.

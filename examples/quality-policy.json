@@ -1,0 +1,9 @@
+{
+  "reviewScope": "full",
+  "blockingSeverity": "high",
+  "allowComments": true,
+  "requiredTasks": [
+    "build",
+    "test"
+  ]
+}
